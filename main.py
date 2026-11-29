@@ -10,6 +10,8 @@ import sys
 
 from dotenv import load_dotenv
 
+from database import init_db
+
 
 def build_start_text(first_name: str | None) -> str:
     """Формирует текст приветствия для команды /start."""
@@ -26,7 +28,7 @@ async def run_bot(token: str, proxy: str | None = None) -> None:
     from aiogram.filters import CommandStart
     from aiogram.types import Message
 
-
+    # Если Telegram недоступен напрямую, можно указать прокси в .env (PROXY_URL).
     session = None
     if proxy:
         from aiogram.client.session.aiohttp import AiohttpSession
@@ -47,6 +49,8 @@ async def run_bot(token: str, proxy: str | None = None) -> None:
 def main() -> int:
     print("Проект запущен")
     load_dotenv()
+    init_db()
+    print("База данных готова")
     token = os.getenv("BOT_TOKEN")
     if not token:
         print("BOT_TOKEN не найден: создайте файл .env по образцу .env.example.")
