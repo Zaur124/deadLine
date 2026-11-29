@@ -1,0 +1,29 @@
+# Виртуальное окружение
+venv/
+.venv/
+env/
+ENV/
+
+# Кэш и скомпилированные файлы Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Служебные файлы IDE и редакторов
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Секреты и локальные данные (токен бота, база данных)
+.env
+*.db
+*.sqlite3
+
+# Сборка, тесты, покрытие
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
