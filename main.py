@@ -20,13 +20,20 @@ def build_start_text(first_name: str | None) -> str:
     )
 
 
-async def run_bot(token: str) -> None:
+async def run_bot(token: str, proxy: str | None = None) -> None:
     """Создаёт бота, регистрирует обработчик /start и запускает опрос Telegram."""
     from aiogram import Bot, Dispatcher
     from aiogram.filters import CommandStart
     from aiogram.types import Message
 
-    bot = Bot(token=token)
+
+    session = None
+    if proxy:
+        from aiogram.client.session.aiohttp import AiohttpSession
+
+        session = AiohttpSession(proxy=proxy)
+
+    bot = Bot(token=token, session=session)
     dp = Dispatcher()
 
     @dp.message(CommandStart())
@@ -44,8 +51,11 @@ def main() -> int:
     if not token:
         print("BOT_TOKEN не найден: создайте файл .env по образцу .env.example.")
         return 1
+    proxy = os.getenv("PROXY_URL") or None
+    if proxy:
+        print(f"Используется прокси: {proxy}")
     try:
-        asyncio.run(run_bot(token))
+        asyncio.run(run_bot(token, proxy))
     except ImportError:
         print("Библиотека aiogram не установлена: pip install -r requirements.txt")
         return 1
